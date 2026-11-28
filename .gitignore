@@ -1,0 +1,28 @@
+# Dependencias y compilados de Node/Vite
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+
+# Entornos y archivos generados de Python/Django
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+backend/server/media/
+media/
+staticfiles/
+
+# Variables de entorno: conservar solo plantillas de ejemplo
+.env
+.env.*
+!.env.example
+
+# Archivos del sistema y editores
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
