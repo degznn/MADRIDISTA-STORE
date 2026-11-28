@@ -1,1 +1,10 @@
-"""Registro de categorías pendiente para una etapa posterior."""
+from django.contrib import admin
+
+from .models import Category
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
+    search_fields = ("name",)
+    ordering = ("name",)
