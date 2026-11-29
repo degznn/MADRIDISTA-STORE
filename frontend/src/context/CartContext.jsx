@@ -20,12 +20,21 @@ export function CartProvider({ children }) {
   };
 
   const removeItem = (id) => setItems((current) => current.filter((item) => item.id !== id));
+  const updateQuantity = (id, quantity) => {
+    setItems((current) =>
+      current.map((item) =>
+        item.id === id
+          ? { ...item, quantity: Math.max(1, Math.min(Number(quantity) || 1, item.stock)) }
+          : item,
+      ),
+    );
+  };
   const clearCart = () => setItems([]);
   const totalItems = items.reduce((total, item) => total + item.quantity, 0);
   const totalAmount = items.reduce((total, item) => total + Number(item.price) * item.quantity, 0);
 
   const value = useMemo(
-    () => ({ items, addItem, removeItem, clearCart, totalItems, totalAmount }),
+    () => ({ items, addItem, removeItem, updateQuantity, clearCart, totalItems, totalAmount }),
     [items, totalItems, totalAmount],
   );
 
