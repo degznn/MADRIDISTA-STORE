@@ -1,21 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #101728;
-  --color-navy: #0b2a5b;
-  --color-blue: #1f4fa3;
-  --color-coral: #e35d5b;
-  --color-paper: #fbfcff;
-  --color-cloud: #f0f3f8;
-  --color-line: #dce2ec;
-  --color-muted: #667085;
+  --color-ink: #f5f6f0;
+  --color-navy: #111313;
+  --color-blue: #c5f56a;
+  --color-coral: #d9b970;
+  --color-paper: #0d0f10;
+  --color-cloud: #171a1a;
+  --color-line: #2a2f2d;
+  --color-muted: #a6adaa;
 }
 
 :root {
-  --radius-card: 20px;
-  --radius-control: 14px;
-  --shadow-card: 0 12px 34px rgba(16, 23, 40, .08);
-  --shadow-float: 0 20px 50px rgba(16, 23, 40, .14);
+  --radius-card: 8px;
+  --radius-control: 4px;
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, .22);
+  --shadow-float: 0 22px 48px rgba(0, 0, 0, .36);
 }
 
 * { box-sizing: border-box; }
@@ -26,7 +27,7 @@ body {
   min-width: 320px;
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: "Archivo", "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
 }
 
@@ -35,21 +36,28 @@ input, select, textarea { border-radius: var(--radius-control); }
 button, a, input, select, textarea { outline-offset: 3px; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #76a8ff; }
 
-.display-face { font-family: Georgia, "Times New Roman", serif; }
-.surface-card { border: 1px solid var(--color-line); border-radius: var(--radius-card); background: white; box-shadow: var(--shadow-card); }
-.control-field { border: 1px solid var(--color-line); border-radius: var(--radius-control); background: white; padding: .7rem .85rem; color: var(--color-ink); transition: border-color 160ms ease, box-shadow 160ms ease; }
-.control-field:focus { border-color: var(--color-blue); box-shadow: 0 0 0 3px rgba(31, 79, 163, .12); outline: none; }
-.primary-action { border-radius: var(--radius-control); background: var(--color-navy); color: white; transition: transform 160ms ease, background 160ms ease; }
-.primary-action:hover { background: var(--color-blue); }
-.offer-action { border-radius: var(--radius-control); background: var(--color-coral); color: white; transition: transform 160ms ease, background 160ms ease; }
-.offer-action:hover { background: #cb4548; }
-.gold-rule { height: 3px; width: 3.5rem; border-radius: 99px; background: var(--color-coral); }
+.display-face { font-family: "Archivo", "Segoe UI", sans-serif; letter-spacing: -.05em; }
+.surface-card { border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-cloud); box-shadow: var(--shadow-card); }
+.control-field { border: 1px solid var(--color-line); border-radius: var(--radius-control); background: #151818; padding: .7rem .85rem; color: var(--color-ink); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.control-field:focus { border-color: var(--color-blue); box-shadow: 0 0 0 3px rgba(197, 245, 106, .16); outline: none; }
+.primary-action { border-radius: var(--radius-control); background: var(--color-blue); color: #101310; transition: transform 160ms ease, background 160ms ease; }
+.primary-action:hover { background: #d5ff8e; }
+.offer-action { border-radius: var(--radius-control); background: var(--color-coral); color: #151515; transition: transform 160ms ease, background 160ms ease; }
+.offer-action:hover { background: #e8ca86; }
+.gold-rule { height: 2px; width: 3.5rem; border-radius: 99px; background: var(--color-blue); }
 .carousel-track { scrollbar-width: none; }
 .carousel-track::-webkit-scrollbar { display: none; }
+.eyebrow { color: var(--color-blue); font-family: "DM Mono", monospace; font-size: .68rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.dark-panel { background: #111313; border: 1px solid var(--color-line); }
+.product-meta { font-family: "DM Mono", monospace; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
 
 @media (prefers-reduced-motion: no-preference) {
   .product-card { transition: transform 180ms ease, box-shadow 180ms ease; }
   .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-float); }
   .product-card:hover .product-image { transform: scale(1.04); }
   .primary-action:hover, .offer-action:hover { transform: translateY(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

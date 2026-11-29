@@ -6,7 +6,7 @@ import Loader from "../components/Loader";
 import ProductCarousel from "../components/ProductCarousel";
 import api from "../services/api";
 
-const HERO_IMAGE = "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1600&q=85";
+const HERO_IMAGE = "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1600&q=88";
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
@@ -27,22 +27,23 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="grid overflow-hidden rounded-[24px] bg-[var(--color-cloud)] lg:grid-cols-[1.18fr_.82fr]">
-        <div className="min-h-[22rem] bg-cover bg-center sm:min-h-[31rem]" style={{ backgroundImage: `url(${HERO_IMAGE})` }} role="img" aria-label="Jugadores de fútbol durante un entrenamiento" />
-        <div className="flex flex-col justify-center p-7 sm:p-12">
-          <p className="text-sm font-semibold text-[var(--color-blue)]">Nueva temporada</p>
-          <h1 className="display-face mt-3 text-4xl font-bold leading-tight text-[var(--color-navy)] sm:text-5xl">Tu pasión también juega.</h1>
-          <p className="mt-5 max-w-md text-base leading-7 text-[var(--color-muted)]">Una colección deportiva para llevar la energía de la cancha a cada día.</p>
-          <Link className="primary-action mt-8 flex w-fit items-center gap-2 px-5 py-3 text-sm font-semibold" to="/catalogo">Ver productos <ArrowRight size={17} /></Link>
+      <section className="grid overflow-hidden border border-[var(--color-line)] bg-[#111313] lg:grid-cols-[.95fr_1.05fr]">
+        <div className="order-2 flex min-h-[26rem] flex-col justify-center px-7 py-12 sm:px-12 lg:order-1 lg:min-h-[34rem]">
+          <p className="eyebrow">Equipamiento deportivo seleccionado</p>
+          <h1 className="display-face mt-5 max-w-[8ch] text-5xl font-black leading-[.88] text-white sm:text-7xl">Vive el juego.</h1>
+          <p className="mt-6 max-w-sm text-sm leading-6 text-[var(--color-muted)] sm:text-base">Indumentaria y accesorios para acompañar tu pasión dentro y fuera de la cancha.</p>
+          <Link className="primary-action mt-8 flex w-fit items-center gap-2 px-5 py-3 text-sm font-bold" to="/catalogo">Explorar tienda <ArrowRight size={17} /></Link>
+          <div className="mt-12 flex gap-6 text-xs text-[var(--color-muted)]"><span className="border-b border-[var(--color-blue)] pb-2 text-[var(--color-blue)]">01 Selección</span><span>02 Novedades</span><span>03 Ofertas</span></div>
         </div>
+        <div className="order-1 min-h-[20rem] bg-cover bg-center sm:min-h-[30rem] lg:order-2 lg:min-h-[34rem]" style={{ backgroundImage: `linear-gradient(90deg, rgba(13,15,16,.08), rgba(13,15,16,.38)), url(${HERO_IMAGE})` }} role="img" aria-label="Balón y calzado deportivo en un campo" />
       </section>
 
       {loading && <Loader label="Preparando la selección de productos..." />}
       {!loading && <>
         <ProductCarousel description="Una selección para empezar tu colección." products={collections.featured} title="Destacados" />
         <ProductCarousel description="Los últimos productos incorporados al catálogo." products={collections.newItems} title="Novedades" />
-        <section className="mt-14 rounded-[var(--radius-card)] bg-[var(--color-navy)] p-7 text-white sm:p-10">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-sm font-semibold text-blue-200">Precios especiales</p><h2 className="display-face mt-2 text-3xl font-bold">Ofertas para tu próxima compra</h2></div><Link className="rounded-[var(--radius-control)] border border-white/50 px-4 py-2 text-sm font-semibold hover:bg-white hover:text-[var(--color-navy)]" to="/catalogo">Ver catálogo</Link></div>
+        <section className="dark-panel mt-14 p-7 sm:p-10">
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow">Precios especiales</p><h2 className="display-face mt-3 text-3xl font-black text-white">Ofertas para tu próxima compra</h2></div><Link className="border border-[var(--color-blue)] px-4 py-2 text-sm font-bold text-[var(--color-blue)] hover:bg-[var(--color-blue)] hover:text-black" to="/catalogo">Ver catálogo</Link></div>
         </section>
         <ProductCarousel description="Encuentra opciones para cada momento deportivo." products={collections.offers} title="Ofertas" />
       </>}

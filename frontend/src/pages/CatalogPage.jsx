@@ -41,10 +41,10 @@ export default function CatalogPage() {
       <div className="surface-card mb-8 flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-end sm:p-8">
         <div>
           <div className="gold-rule" />
-          <p className="mt-4 text-sm font-medium text-[var(--color-blue)]">Catálogo</p>
-          <h1 className="display-face mt-2 text-4xl font-bold text-[var(--color-ink)]">Productos disponibles</h1>
+          <p className="eyebrow mt-4">Catálogo</p>
+          <h1 className="display-face mt-2 text-4xl font-black text-white">Productos disponibles</h1>
         </div>
-        <label className="text-sm text-neutral-600">
+        <label className="text-sm text-[var(--color-muted)]">
           Categoría
           <select className="control-field ml-2" onChange={(event) => setCategory(event.target.value)} value={category}>
             <option value="">Todas</option>
