@@ -21,6 +21,7 @@ export default function AppLayout() {
             {user ? (
               <>
                 <NavLink className={navClass} to="/pedidos">Mis pedidos</NavLink>
+                {user.is_staff && <NavLink className={navClass} to="/admin">Administración</NavLink>}
                 <button className="text-sm text-neutral-600 hover:text-neutral-950" onClick={logout} type="button">Salir</button>
               </>
             ) : (
