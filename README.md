@@ -56,7 +56,9 @@ proyectorm_final_empresariales/
 ```powershell
 cd backend
 Copy-Item .env.example .env
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 cd server
 python manage.py migrate
 python manage.py loaddata catalogo_inicial
