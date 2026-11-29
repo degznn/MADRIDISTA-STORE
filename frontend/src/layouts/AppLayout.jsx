@@ -26,7 +26,6 @@ export default function AppLayout() {
       <NavLink className={navClass} onClick={closeMenu} to="/quiz">Madridista Quiz</NavLink>
       <NavLink className={navClass} onClick={closeMenu} to="/leyendas">Leyendas</NavLink>
       <NavLink className={navClass} onClick={closeMenu} to="/historia">Historia</NavLink>
-      <NavLink className={navClass} onClick={closeMenu} to="/personalizador">Personalizador</NavLink>
       <NavLink className={navClass} onClick={closeMenu} to="/noticias">Noticias</NavLink>
     </>
   );
@@ -65,7 +64,7 @@ export default function AppLayout() {
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-9 text-sm text-[var(--color-muted)] sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
           <div><p className="display-face text-lg font-black uppercase tracking-[.08em] text-white">Madridista Store</p><p className="mt-2 max-w-xs">Tienda deportiva académica con catálogo, carrito y pedidos.</p></div>
           <div><p className="font-semibold text-white">Enlaces</p><div className="mt-2 flex gap-4"><Link to="/catalogo">Catálogo</Link><Link to="/carrito">Carrito</Link><Link to="/pedidos">Pedidos</Link></div></div>
-          <div><p className="font-semibold text-white">Contacto</p><p className="mt-2">soporte@madridistastore.pe</p><p>+51 900 000 000</p></div>
+          <div><p className="font-semibold text-white">Contacto</p><p className="mt-2">diego.condori@tecsup.edu.pe</p><p>+51 972 496 013</p></div>
         </div>
       </footer>
     </div>
