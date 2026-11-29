@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const moments = [
   ["1902", "Fundación", "Nace una institución deportiva que marcaría generaciones."],
   ["1950–1960", "Proyección internacional", "Una época de expansión y reconocimiento fuera de España."],
@@ -8,5 +10,6 @@ const moments = [
 ];
 
 export default function HistoryPage() {
-  return <section className="mx-auto max-w-3xl"><p className="text-sm font-semibold text-[var(--color-blue)]">Desde 1902</p><h1 className="display-face mt-2 text-4xl font-bold text-[var(--color-navy)]">Historia del club</h1><p className="mt-4 max-w-2xl text-[var(--color-muted)]">Una línea de tiempo pensada para recorrer los momentos que construyeron una identidad deportiva.</p><ol className="mt-10 space-y-6 border-l-2 border-blue-100 pl-7">{moments.map(([year, title, text]) => <li className="relative" key={year}><span className="absolute -left-[35px] top-1 h-4 w-4 rounded-full border-4 border-[var(--color-paper)] bg-[var(--color-coral)]" /><p className="text-sm font-bold text-[var(--color-blue)]">{year}</p><article className="surface-card mt-2 p-5"><h2 className="display-face text-2xl font-bold">{title}</h2><p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{text}</p></article></li>)}</ol></section>;
+  const [selectedMoment, setSelectedMoment] = useState(0);
+  return <section className="mx-auto max-w-3xl"><p className="eyebrow">Desde 1902</p><h1 className="display-face mt-2 text-4xl font-black text-white">Historia del club</h1><p className="mt-4 max-w-2xl text-[var(--color-muted)]">Selecciona un hito para recorrer los momentos que construyeron una identidad deportiva.</p><ol className="mt-10 space-y-4 border-l border-[var(--color-line)] pl-7">{moments.map(([year, title, text], index) => { const selected = selectedMoment === index; return <li className="relative" key={year}><span className={`absolute -left-[34px] top-5 h-3 w-3 border-2 border-[var(--color-paper)] ${selected ? "bg-[var(--color-blue)]" : "bg-[#4a514e]"}`} /><button aria-pressed={selected} className={`interactive-card mt-1 w-full border p-5 text-left ${selected ? "border-[var(--color-blue)] bg-[#1a1f1d]" : "border-[var(--color-line)] bg-[#141717]"}`} onClick={() => setSelectedMoment(index)} type="button"><p className="product-meta text-[var(--color-blue)]">{year}</p><h2 className="display-face mt-2 text-2xl font-bold text-white">{title}</h2>{selected && <p className="motion-reveal mt-3 text-sm leading-6 text-[var(--color-muted)]">{text}</p>}<span className="mt-4 inline-block text-xs font-bold text-[var(--color-blue)]">{selected ? "Hito seleccionado" : "Explorar este momento"}</span></button></li>; })}</ol></section>;
 }
