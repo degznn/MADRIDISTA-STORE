@@ -7,6 +7,7 @@ from django.urls import include, path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
+    path("api/", include("accounts.urls")),
     path("api/", include("categories.urls")),
     path("api/", include("products.urls")),
     path("admin/", admin.site.urls),
