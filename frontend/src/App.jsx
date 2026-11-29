@@ -10,6 +10,11 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import OrdersPage from "./pages/OrdersPage";
 import AdminPage from "./pages/AdminPage";
+import QuizPage from "./pages/QuizPage";
+import LegendsPage from "./pages/LegendsPage";
+import HistoryPage from "./pages/HistoryPage";
+import CustomizerPage from "./pages/CustomizerPage";
+import NewsPage from "./pages/NewsPage";
 
 export default function App() {
   return (
@@ -23,6 +28,11 @@ export default function App() {
         <Route path="checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
         <Route path="pedidos" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
         <Route path="admin" element={<ProtectedRoute staffOnly><AdminPage /></ProtectedRoute>} />
+        <Route path="quiz" element={<QuizPage />} />
+        <Route path="leyendas" element={<LegendsPage />} />
+        <Route path="historia" element={<HistoryPage />} />
+        <Route path="personalizador" element={<CustomizerPage />} />
+        <Route path="noticias" element={<NewsPage />} />
         <Route path="*" element={<Navigate replace to="/" />} />
       </Route>
     </Routes>

@@ -1,0 +1,15 @@
+import { useState } from "react";
+
+const news = [
+  { tag: "Entrenamiento", headline: "Una sesión enfocada en ritmo, precisión y trabajo en equipo", date: "Hoy", body: "El entrenamiento combina ejercicios técnicos, desplazamientos coordinados y tareas de recuperación. La idea es reforzar decisiones rápidas dentro del campo." },
+  { tag: "Comunidad", headline: "La afición comparte sus rituales antes de cada partido", date: "Esta semana", body: "Las previas deportivas se viven en familia, con amigos y desde distintos lugares. La comunidad convierte cada encuentro en una experiencia compartida." },
+  { tag: "Tienda", headline: "Nuevas prendas deportivas ya disponibles en el catálogo", date: "Catálogo", body: "El catálogo incorpora camisetas, ropa de entrenamiento y accesorios. Revisa la disponibilidad de stock antes de añadir tus productos al carrito." },
+  { tag: "Historia", headline: "Momentos que explican una identidad competitiva", date: "Archivo", body: "La sección Historia del club reúne hitos seleccionados para entender cómo se construye un legado deportivo a través de distintas épocas." },
+  { tag: "Quiz", headline: "Pon a prueba tus conocimientos con el Madridista Quiz", date: "Interactivo", body: "El reto incluye preguntas sobre reglas básicas, posiciones y valores de equipo. Completa las cinco preguntas y revisa tu resultado final." },
+  { tag: "Personalizador", headline: "Visualiza una camiseta con tu nombre y dorsal", date: "Herramienta", body: "El personalizador permite combinar color, nombre y número en una vista previa. Es una demostración visual dentro del proyecto académico." },
+];
+
+export default function NewsPage() {
+  const [openNews, setOpenNews] = useState(null);
+  return <section><div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-sm font-semibold text-[var(--color-blue)]">Actualidad deportiva</p><h1 className="display-face mt-2 text-4xl font-bold text-[var(--color-navy)]">Madridista News</h1></div><p className="max-w-md text-sm text-[var(--color-muted)]">Noticias editoriales de demostración para acompañar la experiencia de la tienda.</p></div><div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{news.map((item, index) => <article className="surface-card overflow-hidden" key={item.headline}><div className={`aspect-[16/10] ${index % 3 === 0 ? "bg-[linear-gradient(135deg,#0b2a5b,#4775c6)]" : index % 3 === 1 ? "bg-[linear-gradient(135deg,#e35d5b,#f49b84)]" : "bg-[linear-gradient(135deg,#1f4fa3,#8db2f4)]"}`} /><div className="p-5"><p className="text-xs font-bold text-[var(--color-blue)]">{item.tag} · {item.date}</p><h2 className="display-face mt-3 text-2xl font-bold leading-tight">{item.headline}</h2>{openNews === index && <p className="mt-4 text-sm leading-6 text-[var(--color-muted)]">{item.body}</p>}<button aria-expanded={openNews === index} className="mt-5 text-sm font-semibold text-[var(--color-blue)] underline underline-offset-4" onClick={() => setOpenNews(openNews === index ? null : index)} type="button">{openNews === index ? "Cerrar nota" : "Leer nota"}</button></div></article>)}</div></section>;
+}
