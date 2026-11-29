@@ -13,7 +13,6 @@ import AdminPage from "./pages/AdminPage";
 import QuizPage from "./pages/QuizPage";
 import LegendsPage from "./pages/LegendsPage";
 import HistoryPage from "./pages/HistoryPage";
-import CustomizerPage from "./pages/CustomizerPage";
 import NewsPage from "./pages/NewsPage";
 
 export default function App() {
@@ -31,7 +30,6 @@ export default function App() {
         <Route path="quiz" element={<QuizPage />} />
         <Route path="leyendas" element={<LegendsPage />} />
         <Route path="historia" element={<HistoryPage />} />
-        <Route path="personalizador" element={<CustomizerPage />} />
         <Route path="noticias" element={<NewsPage />} />
         <Route path="*" element={<Navigate replace to="/" />} />
       </Route>
