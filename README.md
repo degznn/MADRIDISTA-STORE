@@ -86,6 +86,7 @@ Abra `http://localhost:5173/` en el navegador. El valor local de `VITE_API_URL` 
 # Backend
 cd backend\server
 python manage.py check
+python manage.py test
 
 # Frontend
 cd ../../frontend
@@ -93,6 +94,10 @@ npm run build
 ```
 
 Para probar el flujo completo, registre un usuario, inicie sesión, agregue productos al carrito, complete el checkout y revise el pedido generado en **Mis pedidos**. Los productos y categorías se administran desde Django Admin o desde el panel protegido de la aplicación.
+
+## Validación continua
+
+El repositorio incluye el flujo `.github/workflows/ci.yml`. En cada push a `main`, GitHub Actions ejecuta las pruebas de Django con PostgreSQL, revisa la configuración de producción y compila el frontend con Vite.
 
 ## Variables de entorno
 
