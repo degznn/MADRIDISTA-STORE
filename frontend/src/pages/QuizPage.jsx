@@ -12,14 +12,19 @@ export default function QuizPage() {
   const [step, setStep] = useState(0);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [selected, setSelected] = useState(null);
   const current = questions[step];
 
   const answer = (index) => {
+    if (selected !== null) return;
+    setSelected(index);
     const nextScore = score + Number(index === current.answer);
-    if (step === questions.length - 1) { setScore(nextScore); setFinished(true); return; }
-    setScore(nextScore); setStep(step + 1);
+    window.setTimeout(() => {
+      if (step === questions.length - 1) { setScore(nextScore); setFinished(true); return; }
+      setScore(nextScore); setStep((currentStep) => currentStep + 1); setSelected(null);
+    }, 420);
   };
-  const reset = () => { setStep(0); setScore(0); setFinished(false); };
+  const reset = () => { setStep(0); setScore(0); setFinished(false); setSelected(null); };
 
-  return <section className="mx-auto max-w-2xl"><div className="surface-card overflow-hidden"><div className="bg-[var(--color-navy)] p-7 text-white sm:p-9"><p className="text-sm font-semibold text-blue-200">Reto deportivo</p><h1 className="display-face mt-2 text-4xl font-bold">Madridista Quiz</h1><p className="mt-3 text-sm text-blue-100">Cinco preguntas sobre fútbol, valores deportivos e historia.</p></div><div className="p-7 sm:p-9">{finished ? <div className="text-center"><p className="text-sm font-semibold text-[var(--color-blue)]">Resultado final</p><p className="display-face mt-2 text-6xl font-bold text-[var(--color-navy)]">{score}/{questions.length}</p><p className="mt-4 text-[var(--color-muted)]">{score === questions.length ? "Excelente, dominaste el reto." : score >= 3 ? "Muy bien. Conoces el espíritu del juego." : "Buen intento. Puedes repetirlo cuando quieras."}</p><button className="primary-action mt-7 px-5 py-3 text-sm font-semibold" onClick={reset} type="button">Jugar otra vez</button></div> : <><div className="h-1.5 overflow-hidden rounded-full bg-blue-100"><div className="h-full bg-[var(--color-coral)] transition-all" style={{ width: `${((step + 1) / questions.length) * 100}%` }} /></div><p className="mt-5 text-sm font-semibold text-[var(--color-blue)]">Pregunta {step + 1} de {questions.length}</p><h2 className="display-face mt-3 text-2xl font-bold text-[var(--color-ink)]">{current.question}</h2><div className="mt-7 grid gap-3">{current.options.map((option, index) => <button className="rounded-[var(--radius-control)] border border-[var(--color-line)] px-4 py-3 text-left text-sm font-semibold hover:border-[var(--color-blue)] hover:bg-blue-50" key={option} onClick={() => answer(index)} type="button">{option}</button>)}</div></>}</div></div></section>;
+  return <section className="mx-auto max-w-2xl"><div className="surface-card overflow-hidden"><div className="bg-[#111313] p-7 text-white sm:p-9"><p className="eyebrow">Reto deportivo</p><h1 className="display-face mt-2 text-4xl font-black">Madridista Quiz</h1><p className="mt-3 text-sm text-[var(--color-muted)]">Cinco preguntas sobre fútbol, valores deportivos e historia.</p></div><div className="p-7 sm:p-9">{finished ? <div className="motion-reveal text-center"><p className="eyebrow">Resultado final</p><p className="display-face mt-2 text-6xl font-black text-[var(--color-blue)]">{score}/{questions.length}</p><p className="mt-4 text-[var(--color-muted)]">{score === questions.length ? "Excelente, dominaste el reto." : score >= 3 ? "Muy bien. Conoces el espíritu del juego." : "Buen intento. Puedes repetirlo cuando quieras."}</p><button className="primary-action mt-7 px-5 py-3 text-sm font-semibold" onClick={reset} type="button">Jugar otra vez</button></div> : <><div className="h-1.5 overflow-hidden bg-[#303634]"><div className="h-full bg-[var(--color-blue)] transition-all duration-500" style={{ width: `${((step + 1) / questions.length) * 100}%` }} /></div><p className="mt-5 text-sm font-semibold text-[var(--color-blue)]">Pregunta {step + 1} de {questions.length}</p><div className="motion-reveal" key={step}><h2 className="display-face mt-3 text-2xl font-bold text-white">{current.question}</h2><div className="mt-7 grid gap-3">{current.options.map((option, index) => <button className={`interactive-card border px-4 py-3 text-left text-sm font-semibold ${selected === index ? "border-[var(--color-blue)] bg-[var(--color-blue)] text-black" : "border-[var(--color-line)] text-white hover:bg-[#1d2220]"}`} disabled={selected !== null} key={option} onClick={() => answer(index)} type="button">{option}</button>)}</div></div></>}</div></div></section>;
 }
