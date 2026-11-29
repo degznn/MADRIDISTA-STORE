@@ -38,14 +38,15 @@ export default function CatalogPage() {
 
   return (
     <section>
-      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="surface-card mb-8 flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-end sm:p-8">
         <div>
-          <p className="text-sm font-medium text-amber-700">CATÁLOGO</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold">Productos disponibles</h1>
+          <div className="gold-rule" />
+          <p className="mt-4 text-sm font-medium text-[var(--color-blue)]">Catálogo</p>
+          <h1 className="display-face mt-2 text-4xl font-bold text-[var(--color-ink)]">Productos disponibles</h1>
         </div>
         <label className="text-sm text-neutral-600">
           Categoría
-          <select className="ml-2 border border-neutral-300 bg-white px-3 py-2 text-neutral-950" onChange={(event) => setCategory(event.target.value)} value={category}>
+          <select className="control-field ml-2" onChange={(event) => setCategory(event.target.value)} value={category}>
             <option value="">Todas</option>
             {categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
@@ -53,8 +54,8 @@ export default function CatalogPage() {
       </div>
       {loading && <Loader label="Cargando productos..." />}
       {error && <ErrorMessage message={error} onRetry={loadCatalog} />}
-      {!loading && !error && visibleProducts.length === 0 && <p className="py-10 text-center text-neutral-500">No hay productos en esta categoría.</p>}
-      {!loading && !error && visibleProducts.length > 0 && <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
+      {!loading && !error && visibleProducts.length === 0 && <div className="surface-card py-12 text-center"><p className="text-[var(--color-muted)]">No hay productos en esta categoría.</p><button className="primary-action mt-4 px-4 py-2 text-sm font-semibold" onClick={() => setCategory("")} type="button">Ver todos los productos</button></div>}
+      {!loading && !error && visibleProducts.length > 0 && <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
     </section>
   );
 }
