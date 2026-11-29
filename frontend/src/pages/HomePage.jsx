@@ -1,12 +1,20 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PackageCheck, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import Loader from "../components/Loader";
+import InfiniteMarquee from "../components/InfiniteMarquee";
 import ProductCarousel from "../components/ProductCarousel";
 import api from "../services/api";
 
 const HERO_IMAGE = "/images/home-page.webp";
+
+const storeHighlights = [
+  { title: "Novedades del catálogo", description: "Explora prendas y accesorios disponibles.", icon: Sparkles, to: "/catalogo" },
+  { title: "Carrito listo", description: "Revisa tus productos antes de comprar.", icon: ShoppingBag, to: "/carrito" },
+  { title: "Checkout protegido", description: "El total y el stock se validan en el servidor.", icon: ShieldCheck, to: "/checkout" },
+  { title: "Pedidos registrados", description: "Consulta tus compras cuando inicies sesión.", icon: PackageCheck, to: "/pedidos" },
+];
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
@@ -37,6 +45,8 @@ export default function HomePage() {
         </div>
         <div className="hero-image order-1 min-h-[20rem] bg-cover bg-center sm:min-h-[30rem] lg:order-2 lg:min-h-[34rem]" style={{ backgroundImage: `linear-gradient(90deg, rgba(13,15,16,.08), rgba(13,15,16,.38)), url(${HERO_IMAGE})` }} role="img" aria-label="Balón y calzado deportivo en un campo" />
       </section>
+
+      <InfiniteMarquee duration={36} items={storeHighlights} />
 
       {loading && <Loader label="Preparando la selección de productos..." />}
       {!loading && <>
