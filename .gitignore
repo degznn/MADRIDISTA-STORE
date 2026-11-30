@@ -4,6 +4,7 @@ frontend/node_modules/
 dist/
 frontend/dist/
 build/
+*.zip
 
 # Entornos y archivos generados de Python/Django
 .venv/
