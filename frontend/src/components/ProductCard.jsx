@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
     if (!product.image.startsWith("http")) return `${apiOrigin}${product.image}`;
 
     const parsedImage = new URL(product.image);
-    return ["127.0.0.1", "localhost"].includes(parsedImage.hostname)
+    return parsedImage.protocol === "http:" || ["127.0.0.1", "localhost"].includes(parsedImage.hostname)
       ? `${apiOrigin}${parsedImage.pathname}${parsedImage.search}`
       : product.image;
   })();
