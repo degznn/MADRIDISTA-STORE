@@ -5,6 +5,8 @@ dist/
 frontend/dist/
 build/
 *.zip
+.eb-*/
+backend/deploy-staging*/
 
 # Entornos y archivos generados de Python/Django
 .venv/
@@ -21,6 +23,7 @@ staticfiles/
 .env
 .env.*
 !.env.example
+backend/contras.txt
 
 # Archivos del sistema y editores
 .vscode/
