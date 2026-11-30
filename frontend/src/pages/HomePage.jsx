@@ -8,11 +8,11 @@ import ProductCarousel from "../components/ProductCarousel";
 import api from "../services/api";
 
 const HERO_SLIDES = [
-  { image: "/images/home-page.webp", label: "La camiseta que nos une", alt: "Jugadores del Real Madrid celebrando juntos" },
-  { image: "/images/noticias/previa-alaves.jpg", label: "Pasión en cada jornada", alt: "Jugadores del Real Madrid antes de un partido" },
-  { image: "/images/noticias/mbappe-premio.jpg", label: "Nuevos referentes", alt: "Jugador del Real Madrid recibiendo un reconocimiento" },
-  { image: "/images/historia/hoy-legado.jpg", label: "Una historia que continúa", alt: "Imagen del legado del Real Madrid" },
-  { image: "/images/leyendas/cristiano-ronaldo.jpg", label: "Leyendas que inspiran", alt: "Cristiano Ronaldo con la camiseta del Real Madrid" },
+  { image: "/images/hero/hero-1.webp", label: "La camiseta que nos une", alt: "Jugadores del Real Madrid celebrando juntos" },
+  { image: "/images/hero/hero-2.jpg", label: "Pasión en cada jornada", alt: "Jugadores del Real Madrid antes de un partido" },
+  { image: "/images/hero/hero-3.jpg", label: "Nuevos referentes", alt: "Jugador del Real Madrid recibiendo un reconocimiento" },
+  { image: "/images/hero/hero-4.jpg", label: "Una historia que continúa", alt: "Imagen del legado del Real Madrid" },
+  { image: "/images/hero/hero-5.jpg", label: "Leyendas que inspiran", alt: "Cristiano Ronaldo con la camiseta del Real Madrid" },
 ];
 
 const storeHighlights = [
@@ -62,19 +62,6 @@ export default function HomePage() {
             <img key={slide.image} className={`hero-slide ${index === heroSlide ? "hero-slide--active" : ""}`} src={slide.image} alt={slide.alt} aria-hidden={index !== heroSlide} />
           ))}
           <div className="hero-media__shade" />
-          <div className="hero-media__caption">
-            <span className="hero-media__eyebrow">Madridista Store / {String(heroSlide + 1).padStart(2, "0")}</span>
-            <strong>{HERO_SLIDES[heroSlide].label}</strong>
-          </div>
-          <div className="hero-media__controls" aria-label="Controles del carrusel principal">
-            <button type="button" className="hero-control" onClick={previousHeroSlide} aria-label="Imagen anterior">←</button>
-            <div className="hero-dots" aria-label="Seleccionar imagen">
-              {HERO_SLIDES.map((slide, index) => (
-                <button key={slide.image} type="button" className={`hero-dot ${index === heroSlide ? "hero-dot--active" : ""}`} onClick={() => setHeroSlide(index)} aria-label={`Mostrar imagen ${index + 1}`} aria-current={index === heroSlide ? "true" : undefined} />
-              ))}
-            </div>
-            <button type="button" className="hero-control" onClick={nextHeroSlide} aria-label="Imagen siguiente">→</button>
-          </div>
         </div>
       </section>
 
