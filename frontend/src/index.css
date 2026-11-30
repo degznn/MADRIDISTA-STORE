@@ -64,8 +64,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .motion-reveal { animation: reveal-up 560ms cubic-bezier(.16, 1, .3, 1) both; }
 .motion-reveal-delay { animation: reveal-up 650ms 120ms cubic-bezier(.16, 1, .3, 1) both; }
 .hero-media { position: relative; overflow: hidden; background: #0f1212; }
-.hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #111313; opacity: 0; transform: translateX(100%); }
-.hero-slide--active { z-index: 2; opacity: 1; animation: hero-tape-in 760ms cubic-bezier(.22, 1, .36, 1) both; }
+.hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #111313; opacity: 1; transform: translateX(0); }
+.hero-slide--base { z-index: 1; }
+.hero-slide--active { z-index: 2; animation: hero-tape-in 760ms cubic-bezier(.22, 1, .36, 1) both; }
 .hero-media__shade { position: absolute; inset: 0; z-index: 3; background: linear-gradient(90deg, rgba(13, 15, 16, .08), transparent 45%, rgba(13, 15, 16, .2)); pointer-events: none; }
 .interactive-card { transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
 .interactive-card:hover { border-color: rgba(197, 245, 106, .65); }

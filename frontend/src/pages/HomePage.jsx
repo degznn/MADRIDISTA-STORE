@@ -26,8 +26,12 @@ export default function HomePage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [heroSlide, setHeroSlide] = useState(0);
+  const [heroPreviousSlide, setHeroPreviousSlide] = useState(null);
 
-  const nextHeroSlide = () => setHeroSlide((current) => (current + 1) % HERO_SLIDES.length);
+  const nextHeroSlide = () => setHeroSlide((current) => {
+    setHeroPreviousSlide(current);
+    return (current + 1) % HERO_SLIDES.length;
+  });
 
   useEffect(() => {
     const timer = window.setInterval(nextHeroSlide, 6500);
@@ -57,7 +61,10 @@ export default function HomePage() {
           <Link className="primary-action motion-reveal-delay mt-8 flex w-fit items-center gap-2 px-5 py-3 text-sm font-bold" to="/catalogo">Explorar tienda <ArrowRight size={17} /></Link>
         </div>
         <div className="hero-media order-1 min-h-[20rem] sm:min-h-[30rem] lg:order-2 lg:min-h-[34rem]">
-          <img key={HERO_SLIDES[heroSlide].image} className="hero-slide hero-slide--active" src={HERO_SLIDES[heroSlide].image} alt={HERO_SLIDES[heroSlide].alt} />
+          {heroPreviousSlide !== null && (
+            <img className="hero-slide hero-slide--base" src={HERO_SLIDES[heroPreviousSlide].image} alt="" aria-hidden="true" />
+          )}
+          <img key={`hero-${heroSlide}-${heroPreviousSlide ?? "initial"}`} className="hero-slide hero-slide--active" src={HERO_SLIDES[heroSlide].image} alt={HERO_SLIDES[heroSlide].alt} />
           <div className="hero-media__shade" />
         </div>
       </section>
