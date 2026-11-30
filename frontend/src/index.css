@@ -64,9 +64,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .motion-reveal { animation: reveal-up 560ms cubic-bezier(.16, 1, .3, 1) both; }
 .motion-reveal-delay { animation: reveal-up 650ms 120ms cubic-bezier(.16, 1, .3, 1) both; }
 .hero-media { position: relative; overflow: hidden; background: #0f1212; }
-.hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #111313; opacity: 0; transform: scale(1.015); transition: opacity 600ms ease, transform 900ms cubic-bezier(.16, 1, .3, 1); }
-.hero-slide--active { opacity: 1; transform: scale(1); }
-.hero-media__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 15, 16, .08), rgba(13, 15, 16, .06) 48%, rgba(13, 15, 16, .58)); pointer-events: none; }
+.hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #111313; opacity: 0; transform: translateX(100%); }
+.hero-slide--active { z-index: 2; opacity: 1; animation: hero-tape-in 760ms cubic-bezier(.22, 1, .36, 1) both; }
+.hero-media__shade { position: absolute; inset: 0; z-index: 3; background: linear-gradient(90deg, rgba(13, 15, 16, .08), transparent 45%, rgba(13, 15, 16, .2)); pointer-events: none; }
 .interactive-card { transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
 .interactive-card:hover { border-color: rgba(197, 245, 106, .65); }
 
@@ -78,6 +78,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @keyframes hero-scale {
   from { opacity: .35; transform: scale(1.045); }
   to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hero-tape-in {
+  from { opacity: 0; transform: translateX(100%) scale(1.02); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 @keyframes marquee-scroll {
@@ -96,6 +101,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .infinite-marquee { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
   .infinite-marquee__track { animation: none; width: max-content; }
-  .hero-slide { transition: none; }
+  .hero-slide { animation: none; }
 }
 
