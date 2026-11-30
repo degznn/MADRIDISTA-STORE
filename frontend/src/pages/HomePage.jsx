@@ -41,7 +41,6 @@ export default function HomePage() {
           <h1 className="display-face motion-reveal mt-5 max-w-[8ch] text-5xl font-black leading-[.88] text-white sm:text-7xl">Vive el juego.</h1>
           <p className="motion-reveal-delay mt-6 max-w-sm text-sm leading-6 text-[var(--color-muted)] sm:text-base">Indumentaria y accesorios para acompañar tu pasión dentro y fuera de la cancha.</p>
           <Link className="primary-action motion-reveal-delay mt-8 flex w-fit items-center gap-2 px-5 py-3 text-sm font-bold" to="/catalogo">Explorar tienda <ArrowRight size={17} /></Link>
-          <div className="mt-12 flex gap-6 text-xs text-[var(--color-muted)]"><span className="border-b border-[var(--color-blue)] pb-2 text-[var(--color-blue)]">01 Selección</span><span>02 Novedades</span><span>03 Ofertas</span></div>
         </div>
         <div className="hero-image order-1 min-h-[20rem] bg-cover bg-center sm:min-h-[30rem] lg:order-2 lg:min-h-[34rem]" style={{ backgroundImage: `linear-gradient(90deg, rgba(13,15,16,.08), rgba(13,15,16,.38)), url(${HERO_IMAGE})` }} role="img" aria-label="Balón y calzado deportivo en un campo" />
       </section>
