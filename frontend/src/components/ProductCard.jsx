@@ -8,11 +8,15 @@ const apiOrigin = new URL(
 
 export default function ProductCard({ product }) {
   const { addItem } = useCart();
-  const imageUrl = product.image
-    ? product.image.startsWith("http")
-      ? product.image
-      : `${apiOrigin}${product.image}`
-    : null;
+  const imageUrl = (() => {
+    if (!product.image) return null;
+    if (!product.image.startsWith("http")) return `${apiOrigin}${product.image}`;
+
+    const parsedImage = new URL(product.image);
+    return ["127.0.0.1", "localhost"].includes(parsedImage.hostname)
+      ? `${apiOrigin}${parsedImage.pathname}${parsedImage.search}`
+      : product.image;
+  })();
 
   return (
     <article className="product-card overflow-hidden border border-[var(--color-line)] bg-[#121515] shadow-[var(--shadow-card)]">
