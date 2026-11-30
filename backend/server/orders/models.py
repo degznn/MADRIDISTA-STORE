@@ -35,6 +35,7 @@ class OrderItem(models.Model):
     )
     quantity = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     unit_price = models.DecimalField(max_digits=10, decimal_places=2)
+    size = models.CharField(max_length=10, blank=True, default="")
 
     class Meta:
         constraints = [

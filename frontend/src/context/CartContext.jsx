@@ -5,17 +5,17 @@ export const CartContext = createContext(null);
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
 
-  const addItem = (product) => {
+  const addItem = (product, selectedSize = null) => {
     setItems((current) => {
       const exists = current.find((item) => item.id === product.id);
       if (exists) {
         return current.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: Math.min(item.quantity + 1, product.stock) }
+            ? { ...item, selectedSize, quantity: Math.min(item.quantity + 1, product.stock) }
             : item,
         );
       }
-      return [...current, { ...product, quantity: 1 }];
+      return [...current, { ...product, selectedSize, quantity: 1 }];
     });
   };
 

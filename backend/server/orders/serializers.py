@@ -9,7 +9,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = OrderItem
-        fields = ("id", "product", "product_name", "quantity", "unit_price")
+        fields = ("id", "product", "product_name", "quantity", "unit_price", "size")
 
 
 class OrderSerializer(serializers.ModelSerializer):
@@ -23,6 +23,7 @@ class OrderSerializer(serializers.ModelSerializer):
 class CheckoutItemSerializer(serializers.Serializer):
     product_id = serializers.IntegerField(min_value=1)
     quantity = serializers.IntegerField(min_value=1)
+    size = serializers.CharField(max_length=10, allow_blank=True, required=False, allow_null=True)
 
 
 class CheckoutSerializer(serializers.Serializer):

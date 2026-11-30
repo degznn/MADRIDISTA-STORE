@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Shirt, ShoppingBag } from "lucide-react";
 
 import { useCart } from "../hooks/useCart";
@@ -8,6 +9,8 @@ const apiOrigin = new URL(
 
 export default function ProductCard({ product }) {
   const { addItem } = useCart();
+  const sizes = product.available_sizes ?? [];
+  const [selectedSize, setSelectedSize] = useState(sizes[0] ?? null);
   const imageUrl = (() => {
     if (!product.image) return null;
     if (!product.image.startsWith("http")) return `${apiOrigin}${product.image}`;
@@ -28,7 +31,7 @@ export default function ProductCard({ product }) {
       <p className="product-meta text-[var(--color-muted)]">{product.category_name}</p>
       <h3 className="display-face mt-2 text-lg font-bold text-white">{product.name}</h3>
       <p className="mt-2 min-h-10 text-sm text-[var(--color-muted)]">{product.description}</p>
-      {product.available_sizes?.length > 0 && <div className="mt-3"><p className="text-xs font-semibold text-white">Tallas disponibles</p><div className="mt-2 flex flex-wrap gap-1.5">{product.available_sizes.map((size) => <span className="border border-[var(--color-line)] bg-[#1a1e1d] px-2 py-1 text-xs font-semibold text-[var(--color-blue)]" key={size}>{size}</span>)}</div></div>}
+      {sizes.length > 0 && <div className="mt-3"><p className="text-xs font-semibold text-white">Selecciona tu talla</p><div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={`Tallas disponibles para ${product.name}`}>{sizes.map((size) => <button aria-pressed={selectedSize === size} className={`border px-2 py-1 text-xs font-semibold transition ${selectedSize === size ? "border-[var(--color-blue)] bg-[var(--color-blue)] text-black" : "border-[var(--color-line)] bg-[#1a1e1d] text-[var(--color-blue)] hover:border-[var(--color-blue)]"}`} key={size} onClick={() => setSelectedSize(size)} type="button">{size}</button>)}</div></div>}
       <div className="mt-4 flex items-end justify-between gap-3">
         <div>
           <p className="text-lg font-bold text-[var(--color-blue)]">S/ {Number(product.price).toFixed(2)}</p>
@@ -37,7 +40,7 @@ export default function ProductCard({ product }) {
         <button
           className="primary-action inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:bg-slate-300"
           disabled={!product.stock}
-          onClick={() => addItem(product)}
+          onClick={() => addItem(product, selectedSize)}
           type="button"
         >
           <ShoppingBag size={15} /> Agregar

@@ -50,6 +50,9 @@ class CheckoutView(APIView):
         for requested in requested_items:
             product = products_by_id[requested["product_id"]]
             quantity = requested["quantity"]
+            size = requested.get("size") or ""
+            if product.available_sizes and size not in product.available_sizes:
+                raise ValidationError({"items": f"La talla {size} no está disponible para {product.name}."})
             if product.stock < quantity:
                 raise ValidationError(
                     {"items": f"Stock insuficiente para {product.name}. Disponible: {product.stock}."}
@@ -65,6 +68,7 @@ class CheckoutView(APIView):
                     product=product,
                     quantity=quantity,
                     unit_price=unit_price,
+                    size=size,
                 )
             )
 
