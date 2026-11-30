@@ -1,17 +1,17 @@
 import { useState } from "react";
 
 const legends = [
-  { name: "Santiago Bernabéu", era: "1943–1978", text: "Presidió una transformación institucional y deportiva que dio forma al club moderno.", image: "/images/leyendas/santiago-bernabeu.jpg" },
-  { name: "Alfredo Di Stéfano", era: "Década de 1950", text: "El motor de una generación que transformó el fútbol europeo.", image: "/images/leyendas/alfredo-di-stefano.jpg" },
-  { name: "Ferenc Puskás", era: "Década de 1960", text: "Talento, precisión y una sociedad histórica en el ataque blanco.", image: "/images/leyendas/ferenc-puskas.jpg" },
+  { name: "Santiago Bernabéu", era: "1943–1978", text: "Presidió una transformación institucional y deportiva que dio forma al club moderno.", image: "/images/leyendas/Santiago_Bernabeu.jpg" },
+  { name: "Alfredo Di Stéfano", era: "Década de 1950", text: "El motor de una generación que transformó el fútbol europeo.", image: "/images/leyendas/Di_Stefano.jpg" },
+  { name: "Ferenc Puskás", era: "Década de 1960", text: "Talento, precisión y una sociedad histórica en el ataque blanco.", image: "/images/leyendas/Puskas_ferec.jpg" },
   { name: "Paco Gento", era: "1953–1971", text: "Referencia de velocidad y amplitud, ligado a una época irrepetible.", image: "/images/leyendas/paco-gento.jpg" },
-  { name: "Raúl González", era: "Década de 1990", text: "Constancia, liderazgo y una trayectoria marcada por el gol.", image: "/images/leyendas/raul-gonzalez.jpg" },
-  { name: "Iker Casillas", era: "Década de 2000", text: "Una referencia bajo los tres palos en los partidos decisivos.", image: "/images/leyendas/iker-casillas.jpg" },
+  { name: "Raúl González", era: "Década de 1990", text: "Constancia, liderazgo y una trayectoria marcada por el gol.", image: "/images/leyendas/Raul_Gonzalez.jpg" },
+  { name: "Iker Casillas", era: "Década de 2000", text: "Una referencia bajo los tres palos en los partidos decisivos.", image: "/images/leyendas/iker-casilla.jpg" },
   { name: "Roberto Carlos", era: "Década de 2000", text: "Potencia y precisión desde el lateral, con una personalidad inconfundible.", image: "/images/leyendas/roberto-carlos.jpg" },
   { name: "Zinedine Zidane", era: "Década de 2000", text: "Elegancia y visión para cambiar el ritmo de cualquier encuentro.", image: "/images/leyendas/zinedine-zidane.jpg" },
-  { name: "Sergio Ramos", era: "Década de 2010", text: "Carácter competitivo y aportes decisivos desde la defensa.", image: "/images/leyendas/sergio-ramos.jpg" },
+  { name: "Sergio Ramos", era: "Década de 2010", text: "Carácter competitivo y aportes decisivos desde la defensa.", image: "/images/leyendas/ramos.jpg" },
   { name: "Cristiano Ronaldo", era: "Década de 2010", text: "Ambición competitiva y una etapa marcada por registros goleadores.", image: "/images/leyendas/cristiano-ronaldo.jpg" },
-  { name: "Luka Modrić", era: "Década de 2010", text: "Control del ritmo, técnica y continuidad en la élite internacional.", image: "/images/leyendas/luka-modric.jpg" },
+  { name: "Luka Modrić", era: "Década de 2010", text: "Control del ritmo, técnica y continuidad en la élite internacional.", image: "/images/leyendas/Luka_Modric.jpg" },
   { name: "Karim Benzema", era: "Década de 2020", text: "Movilidad, asociación y liderazgo ofensivo en grandes noches.", image: "/images/leyendas/karim-benzema.jpg" },
 ];
 
