@@ -8,7 +8,7 @@ import ProductCarousel from "../components/ProductCarousel";
 import api from "../services/api";
 
 const HERO_SLIDES = [
-  { image: "/images/hero/hero-1.webp", label: "La camiseta que nos une", alt: "Jugadores del Real Madrid celebrando juntos" },
+  { image: "/images/hero/hero-1.jpg", label: "La camiseta que nos une", alt: "Jugadores del Real Madrid celebrando juntos" },
   { image: "/images/hero/hero-2.jpg", label: "Pasión en cada jornada", alt: "Jugadores del Real Madrid antes de un partido" },
   { image: "/images/hero/hero-3.jpg", label: "Nuevos referentes", alt: "Jugador del Real Madrid recibiendo un reconocimiento" },
   { image: "/images/hero/hero-4.jpg", label: "Una historia que continúa", alt: "Imagen del legado del Real Madrid" },
