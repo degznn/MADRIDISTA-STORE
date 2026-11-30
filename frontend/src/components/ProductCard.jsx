@@ -2,12 +2,16 @@ import { Shirt, ShoppingBag } from "lucide-react";
 
 import { useCart } from "../hooks/useCart";
 
+const apiOrigin = new URL(
+  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api/",
+).origin;
+
 export default function ProductCard({ product }) {
   const { addItem } = useCart();
   const imageUrl = product.image
     ? product.image.startsWith("http")
       ? product.image
-      : `http://127.0.0.1:8000${product.image}`
+      : `${apiOrigin}${product.image}`
     : null;
 
   return (
