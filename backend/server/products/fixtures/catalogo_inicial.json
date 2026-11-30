@@ -31,6 +31,7 @@
       "description": "Camiseta deportiva blanca de corte cómodo.",
       "price": "89.90",
       "stock": 18,
+      "available_sizes": ["S", "M", "L", "XL"],
       "image": null,
       "category": 1
     }
@@ -43,6 +44,7 @@
       "description": "Camiseta ligera de color negro para uso diario.",
       "price": "94.90",
       "stock": 12,
+      "available_sizes": ["S", "M", "L", "XL"],
       "image": null,
       "category": 1
     }
@@ -55,6 +57,7 @@
       "description": "Polo de algodón con diseño sobrio.",
       "price": "79.90",
       "stock": 15,
+      "available_sizes": ["S", "M", "L"],
       "image": null,
       "category": 1
     }

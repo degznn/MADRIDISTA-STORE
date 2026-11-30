@@ -11,6 +11,7 @@ class Product(models.Model):
         max_digits=10, decimal_places=2, validators=[MinValueValidator(0)]
     )
     stock = models.PositiveIntegerField(default=0)
+    available_sizes = models.JSONField(default=list, blank=True)
     image = models.ImageField(upload_to="products/", blank=True, null=True)
     category = models.ForeignKey(
         Category, on_delete=models.PROTECT, related_name="products"

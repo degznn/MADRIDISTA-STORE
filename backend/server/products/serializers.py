@@ -14,6 +14,7 @@ class ProductSerializer(serializers.ModelSerializer):
             "description",
             "price",
             "stock",
+            "available_sizes",
             "image",
             "category",
             "category_name",
