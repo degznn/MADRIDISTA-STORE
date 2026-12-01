@@ -26,7 +26,7 @@ export default function App() {
         <Route path="registro" element={<RegisterPage />} />
         <Route path="checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
         <Route path="pedidos" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
-        <Route path="admin" element={<ProtectedRoute staffOnly><AdminPage /></ProtectedRoute>} />
+        <Route path="panel-admin" element={<ProtectedRoute staffOnly><AdminPage /></ProtectedRoute>} />
         <Route path="quiz" element={<QuizPage />} />
         <Route path="leyendas" element={<LegendsPage />} />
         <Route path="historia" element={<HistoryPage />} />

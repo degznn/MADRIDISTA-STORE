@@ -18,7 +18,7 @@ export default function AppLayout() {
     <>
       <NavLink className={navClass} onClick={closeMenu} to="/catalogo">Catálogo</NavLink>
       {user && <NavLink className={navClass} onClick={closeMenu} to="/pedidos">Mis pedidos</NavLink>}
-      {user?.is_staff && <NavLink className={navClass} onClick={closeMenu} to="/admin">Administración</NavLink>}
+      {user?.is_staff && <NavLink className={navClass} onClick={closeMenu} to="/panel-admin">Administración</NavLink>}
     </>
   );
   const clubLinks = (
