@@ -9,6 +9,7 @@ export default function ProtectedRoute({ children, staffOnly = false }) {
 
   if (loading) return <Loader label="Verificando sesión..." />;
   if (!user) return <Navigate replace state={{ from: location }} to="/login" />;
-  if (staffOnly && !user.is_staff) return <Navigate replace to="/" />;
+  const isStaff = user.is_staff === true || user.is_staff === 1 || user.is_staff === "true";
+  if (staffOnly && !isStaff) return <Navigate replace to="/" />;
   return children;
 }

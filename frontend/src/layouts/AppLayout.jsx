@@ -12,13 +12,14 @@ export default function AppLayout() {
   const { user, logout } = useAuth();
   const { totalItems } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const isStaff = user?.is_staff === true || user?.is_staff === 1 || user?.is_staff === "true";
 
   const closeMenu = () => setMenuOpen(false);
   const storeLinks = (
     <>
       <NavLink className={navClass} onClick={closeMenu} to="/catalogo">Catálogo</NavLink>
       {user && <NavLink className={navClass} onClick={closeMenu} to="/pedidos">Mis pedidos</NavLink>}
-      {user?.is_staff && <NavLink className={navClass} onClick={closeMenu} to="/panel-admin">Administración</NavLink>}
+      {isStaff && <NavLink className={navClass} onClick={closeMenu} to="/panel-admin">Administración</NavLink>}
     </>
   );
   const clubLinks = (
@@ -44,7 +45,7 @@ export default function AppLayout() {
             </button>
             <Link className="display-face text-base font-black uppercase tracking-[.12em] text-white sm:text-lg" onClick={closeMenu} to="/">Madridista Store</Link>
           </div>
-          <nav className="hidden items-center gap-5 lg:flex"><NavLink className={navClass} to="/catalogo">Tienda</NavLink>{clubLinks}</nav>
+          <nav className="hidden items-center gap-5 lg:flex"><NavLink className={navClass} to="/catalogo">Tienda</NavLink>{clubLinks}{user && <NavLink className={navClass} to="/pedidos">Mis pedidos</NavLink>}{isStaff && <NavLink className={navClass} to="/panel-admin">Administración</NavLink>}</nav>
           <div className="flex items-center gap-3">
             <NavLink aria-label="Abrir carrito" className="relative p-2 text-white hover:text-[var(--color-blue)]" to="/carrito">
               <ShoppingBag size={21} />
