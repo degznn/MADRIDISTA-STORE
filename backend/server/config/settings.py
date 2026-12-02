@@ -117,6 +117,17 @@ CSRF_TRUSTED_ORIGINS = config(
     cast=Csv(),
 )
 
+# Dominios públicos del frontend. Se agregan también cuando Elastic Beanstalk
+# conserva una configuración antigua con únicamente los orígenes locales.
+for public_origin in (
+    'https://main.dkrmtusnhdnda.amplifyapp.com',
+    'https://www.madridistastore.online',
+):
+    if public_origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(public_origin)
+    if public_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(public_origin)
+
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
